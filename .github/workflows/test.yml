@@ -1,0 +1,21 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  logic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+      - name: Check unsigned-char portability
+        run: make -B CFLAGS='-O2 -funsigned-char' test
+      - name: Check sanitizers
+        run: make -B CFLAGS='-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer' test
+  macos-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install raylib pkg-config
+      - run: make
+      - run: make test

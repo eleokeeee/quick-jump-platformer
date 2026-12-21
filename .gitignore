@@ -1,0 +1,15 @@
+game3
+game3.exe
+*.o
+*.dSYM/
+.DS_Store
+__MACOSX/
+users.txt
+leaderboard.txt
+settings.txt
+*.tmp
+tests/test_game
+tests/tmp-*/
+profile.txt
+original_fix.patch
+*.zip
